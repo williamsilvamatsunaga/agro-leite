@@ -1,5 +1,6 @@
 'use client';
 
+import { FormAnimalModal } from '@/components/forms/FormAnimalModal';
 import { useState } from 'react';
 import { Plus, Search, Pencil, Trash2, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -20,6 +21,8 @@ export default function AnimaisPage() {
   const [animais, setAnimais] = useState<Animal[]>(animaisMock as Animal[]);
   const [busca, setBusca] = useState('');
   const [paginaAtual, setPaginaAtual] = useState(1);
+  const [modalAberto, setModalAberto] = useState(false);
+  const [animalEditando, setAnimalEditando] = useState<Animal | null>(null);
 
   const itensPorPagina = 7;
 
@@ -66,6 +69,38 @@ export default function AnimaisPage() {
     );
   };
 
+  // Abre o modal vazio para inclusão
+  const handleNovoAnimal = () => {
+    setAnimalEditando(null);
+    setModalAberto(true);
+  };
+
+  // Abre o modal preenchido para edição
+  const handleEditarAnimal = (animal: Animal) => {
+    setAnimalEditando(animal);
+    setModalAberto(true);
+  };
+
+  // Salva novo animal ou atualiza existente na lista
+  const handleSalvarAnimal = (
+    dados: Omit<Animal, 'id' | 'codigo'>,
+    idEdicao?: string
+  ) => {
+    if (idEdicao) {
+      setAnimais((prev) =>
+        prev.map((item) => (item.id === idEdicao ? { ...item, ...dados } : item))
+      );
+    } else {
+      const proximoNumero = animais.length + 1;
+      const novoAnimal: Animal = {
+        ...dados,
+        id: String(Date.now()),
+        codigo: String(proximoNumero).padStart(3, '0'),
+      };
+      setAnimais((prev) => [...prev, novoAnimal]);
+    }
+  };
+
   // Simulação de exclusão na lista no navegador
   const handleExcluir = (id: string) => {
     if (confirm('Deseja realmente excluir este animal?')) {
@@ -85,8 +120,8 @@ export default function AnimaisPage() {
         </div>
 
         <Button
+          onClick={handleNovoAnimal}
           className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold gap-2"
-          onClick={() => alert('Teste')}
         >
           <Plus size={18} />
           ANIMAL
@@ -151,24 +186,36 @@ export default function AnimaisPage() {
                   </TableCell>
                   <TableCell className="text-slate-600">{animal.categoria}</TableCell>
                   <TableCell>{getStatusBadge(animal.status)}</TableCell>
+                  <TableCell>{getStatusBadge(animal.status)}</TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
+                      {/* 1. BOTÃO VISUALIZAR (Substitua o antigo por este) */}
                       <Button
                         variant="ghost"
                         size="icon"
                         title="Visualizar detalhes"
+                        onClick={() =>
+                          alert(
+                            `Brinco: ${animal.brinco}\nNome: ${animal.nome || '-'}\nPeso: ${animal.peso} kg\nPropriedade: ${animal.propriedade}`
+                          )
+                        }
                         className="h-8 w-8 text-slate-600 hover:text-emerald-600"
                       >
                         <Eye size={16} />
                       </Button>
+
+                      {/* 2. BOTÃO EDITAR (Substitua o antigo por este) */}
                       <Button
                         variant="ghost"
                         size="icon"
                         title="Editar animal"
+                        onClick={() => handleEditarAnimal(animal)}
                         className="h-8 w-8 text-slate-600 hover:text-blue-600"
                       >
                         <Pencil size={16} />
                       </Button>
+
+                      {/* 3. BOTÃO EXCLUIR (Mantenha este que já está aí) */}
                       <Button
                         variant="ghost"
                         size="icon"
@@ -214,6 +261,13 @@ export default function AnimaisPage() {
           </div>
         </div>
       </div>
+      {/* Modal de Cadastro e Edição */}
+      <FormAnimalModal
+        aberto={modalAberto}
+        onFechar={() => setModalAberto(false)}
+        onSalvar={handleSalvarAnimal}
+        animalParaEditar={animalEditando}
+      />
     </div>
   );
 }
