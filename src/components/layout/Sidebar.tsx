@@ -70,7 +70,7 @@ export function Sidebar() {
   const pathname = usePathname();
   // Define os estados dos menus, aberto ou fechado
   const [openSubmenus, setOpenSubmenus] = useState<Record<string, boolean>>({
-    Cadastros: true
+    Cadastros: true // Iniciar o menu já aberto
   });
   const toggleSubmenu = (title: string) => {
     setOpenSubmenus((prev) => ({ ...prev, [title]: !prev[title] }));
@@ -78,10 +78,10 @@ export function Sidebar() {
 
   return (
     <aside className="w-64 bg-white border-r border-slate-200 h-screen flex flex-col fixed left-0 top-0 z-20 shadow-sm">
-      {/* Logotipo */}
+      {/*Logotipo*/}
       <div className="p-0.5 border-b border-slate-100 flex items-center gap-1">
         <div className="w-15 h-15 flex items-center justify-center text-white font-bold text-lg">
-          <img src="ChatGPT Image 17 de mai. de 2026, 12_11_224 1.png" alt="imagem de uam vaca, balde e dados em dashboard" />
+          <img src="/ChatGPT Image 17 de mai. de 2026, 12_11_224 1.png" alt="imagem de uam vaca, balde e dados em dashboard" />
         </div>
         <div>
           <h1 className="font-bold text-slate-800 text-xl leading-tight">Agro Leite</h1>
@@ -89,6 +89,7 @@ export function Sidebar() {
         </div>
       </div>
 
+      {/*Aqui ele percerre a lista menuItems e deixa ela em formato sofon*/}
       {/* Navegação */}
       <nav className="flex-1 overflow-y-auto px-0 py-4 space-y-1">
         {menuItems.map((item) => {
@@ -134,6 +135,7 @@ export function Sidebar() {
             );
           }
 
+          // Aqui é tratado os links que n possuem submenus
           const isActive = pathname === item.href;
 
           return (

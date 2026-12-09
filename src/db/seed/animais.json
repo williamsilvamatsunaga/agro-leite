@@ -1,11 +1,56 @@
 [
   {
     "id": "1",
-    "identificacao": "059",
-    "categoria": "Vaca",
-    "peso": 450,
-    "status": "Ativo",
-    "data_nascimento": "2022-05-12",
-    "propriedade": "LH DO KM 14 - KM 5"
+    "codigo": "001",
+    "brinco": "VACA-001",
+    "nome": "Mimosa",
+    "dataNascimento": "2021-05-14",
+    "categoria": "Vaca em Lactação",
+    "peso": 480,
+    "status": "Saudável",
+    "propriedade": "Fazenda Santa Luzia"
+  },
+  {
+    "id": "2",
+    "codigo": "002",
+    "brinco": "VACA-002",
+    "nome": "Estrela",
+    "dataNascimento": "2020-11-03",
+    "categoria": "Vaca em Lactação",
+    "peso": 520,
+    "status": "Prenhe",
+    "propriedade": "Fazenda Santa Luzia"
+  },
+  {
+    "id": "3",
+    "codigo": "003",
+    "brinco": "NOV-010",
+    "nome": "Bonita",
+    "dataNascimento": "2024-02-20",
+    "categoria": "Novilha",
+    "peso": 310,
+    "status": "Saudável",
+    "propriedade": "Sítio Boa Vista"
+  },
+  {
+    "id": "4",
+    "codigo": "004",
+    "brinco": "VACA-003",
+    "nome": "Malhada",
+    "dataNascimento": "2019-08-19",
+    "categoria": "Vaca Seca",
+    "peso": 545,
+    "status": "Seca",
+    "propriedade": "Fazenda Santa Luzia"
+  },
+  {
+    "id": "5",
+    "codigo": "005",
+    "brinco": "BEZ-015",
+    "dataNascimento": "2026-01-10",
+    "categoria": "Bezerra",
+    "peso": 95,
+    "status": "Em Tratamento",
+    "propriedade": "Sítio Boa Vista"
   }
 ]
