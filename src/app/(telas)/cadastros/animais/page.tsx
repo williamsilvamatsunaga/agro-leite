@@ -1,5 +1,7 @@
 'use client';
 
+import { DetalhesAnimalModal } from '@/components/modals/DetalhesAnimalModal';
+import { ConfirmarExclusaoModal } from '@/components/modals/ConfirmarExclusaoModal';
 import { FormAnimalModal } from '@/components/forms/FormAnimalModal';
 import { useState } from 'react';
 import { Plus, Search, Pencil, Trash2, Eye } from 'lucide-react';
@@ -23,6 +25,8 @@ export default function AnimaisPage() {
   const [paginaAtual, setPaginaAtual] = useState(1);
   const [modalAberto, setModalAberto] = useState(false);
   const [animalEditando, setAnimalEditando] = useState<Animal | null>(null);
+  const [animalVisualizando, setAnimalVisualizando] = useState<Animal | null>(null);
+  const [animalExcluindo, setAnimalExcluindo] = useState<Animal | null>(null);
 
   const itensPorPagina = 7;
 
@@ -102,10 +106,10 @@ export default function AnimaisPage() {
   };
 
   // Simulação de exclusão na lista no navegador
-  const handleExcluir = (id: string) => {
-    if (confirm('Deseja realmente excluir este animal?')) {
-      setAnimais((prev) => prev.filter((item) => item.id !== id));
-    }
+  const handleConfirmarExclusao = () => {
+    if (!animalExcluindo) return;
+    setAnimais((prev) => prev.filter((item) => item.id !== animalExcluindo.id));
+    setAnimalExcluindo(null);
   };
 
   return (
@@ -189,22 +193,18 @@ export default function AnimaisPage() {
                   <TableCell>{getStatusBadge(animal.status)}</TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
-                      {/* 1. BOTÃO VISUALIZAR (Substitua o antigo por este) */}
+                      {/* Ação: avisualizar */}
                       <Button
                         variant="ghost"
                         size="icon"
                         title="Visualizar detalhes"
-                        onClick={() =>
-                          alert(
-                            `Brinco: ${animal.brinco}\nNome: ${animal.nome || '-'}\nPeso: ${animal.peso} kg\nPropriedade: ${animal.propriedade}`
-                          )
-                        }
+                        onClick={() => setAnimalVisualizando(animal)}
                         className="h-8 w-8 text-slate-600 hover:text-emerald-600"
                       >
                         <Eye size={16} />
                       </Button>
 
-                      {/* 2. BOTÃO EDITAR (Substitua o antigo por este) */}
+                      {/* Ação: Editar registro */}
                       <Button
                         variant="ghost"
                         size="icon"
@@ -215,12 +215,12 @@ export default function AnimaisPage() {
                         <Pencil size={16} />
                       </Button>
 
-                      {/* 3. BOTÃO EXCLUIR (Mantenha este que já está aí) */}
+                      {/* Ação: Excluir registro */}
                       <Button
                         variant="ghost"
                         size="icon"
                         title="Excluir animal"
-                        onClick={() => handleExcluir(animal.id)}
+                        onClick={() => setAnimalExcluindo(animal)}
                         className="h-8 w-8 text-slate-600 hover:text-red-600"
                       >
                         <Trash2 size={16} />
@@ -267,6 +267,24 @@ export default function AnimaisPage() {
         onFechar={() => setModalAberto(false)}
         onSalvar={handleSalvarAnimal}
         animalParaEditar={animalEditando}
+      />
+
+      {/* Modal de Visualização de Detalhes */}
+      <DetalhesAnimalModal
+        aberto={Boolean(animalVisualizando)}
+        onFechar={() => setAnimalVisualizando(null)}
+        animal={animalVisualizando}
+      />
+
+      {/* Modal de Confirmação de Exclusão */}
+      <ConfirmarExclusaoModal
+        aberto={Boolean(animalExcluindo)}
+        onFechar={() => setAnimalExcluindo(null)}
+        onConfirmar={handleConfirmarExclusao}
+        titulo="Excluir Animal"
+        descricao={`Deseja realmente excluir o animal ${animalExcluindo?.brinco}${
+          animalExcluindo?.nome ? ` (${animalExcluindo.nome})` : ''
+        }? Esta ação não poderá ser desfeita.`}
       />
     </div>
   );
