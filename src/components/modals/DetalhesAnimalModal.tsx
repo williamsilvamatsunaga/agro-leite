@@ -5,10 +5,8 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Animal, StatusAnimal } from '@/types/animal';
+import { Animal } from '@/types/animal';
 
 interface DetalhesAnimalModalProps {
   aberto: boolean;
@@ -23,107 +21,93 @@ export function DetalhesAnimalModal({
 }: DetalhesAnimalModalProps) {
   if (!animal) return null;
 
-  const formatarData = (dataISO: string) => {
+  // Converte YYYY-MM-DD para DD/MM/AAAA
+  const formatarData = (dataISO?: string) => {
+    if (!dataISO) return 'Não informada';
     const [ano, mes, dia] = dataISO.split('-');
     return `${dia}/${mes}/${ano}`;
   };
 
-  const getStatusBadge = (status: StatusAnimal) => {
-    const estilos: Record<StatusAnimal, string> = {
-      Saudável: 'bg-emerald-100 text-emerald-800',
-      Prenhe: 'bg-blue-100 text-blue-800',
-      'Em Tratamento': 'bg-amber-100 text-amber-800',
-      Seca: 'bg-slate-200 text-slate-700',
-    };
+  // Calcula a idade exata em anos e meses a partir da data de nascimento
+  const calcularIdade = (dataNascimentoISO: string) => {
+    const [anoNasc, mesNasc, diaNasc] = dataNascimentoISO.split('-').map(Number);
+    const hoje = new Date();
 
-    return (
-      <span
-        className={`px-2.5 py-1 rounded-full text-xs font-semibold ${estilos[status]}`}
-      >
-        {status}
-      </span>
-    );
+    let anos = hoje.getFullYear() - anoNasc;
+    let meses = hoje.getMonth() + 1 - mesNasc;
+
+    if (hoje.getDate() < diaNasc) {
+      meses--;
+    }
+
+    if (meses < 0) {
+      anos--;
+      meses += 12;
+    }
+
+    if (anos <= 0 && meses <= 0) return 'Recém-nascido (menos de 1 mês)';
+
+    const textoAnos = anos > 0 ? `${anos} ${anos === 1 ? 'ano' : 'anos'}` : '';
+    const textoMeses =
+      meses > 0 ? `${meses} ${meses === 1 ? 'mês' : 'meses'}` : '';
+
+    if (textoAnos && textoMeses) return `${textoAnos} e ${textoMeses}`;
+    return textoAnos || textoMeses;
   };
 
   return (
     <Dialog open={aberto} onOpenChange={(open) => !open && onFechar()}>
-      <DialogContent className="sm:max-w-[480px]">
-        <DialogHeader>
-          <DialogTitle className="text-xl font-bold text-slate-800 border-b pb-3">
-            Detalhes do Animal — #{animal.codigo}
+      <DialogContent className="sm:max-w-[440px] p-0 overflow-hidden">
+        {/* Cabeçalho */}
+        <DialogHeader className="bg-slate-50 px-6 py-4 border-b border-slate-200">
+          <DialogTitle className="text-center text-lg font-semibold text-slate-800">
+            Informações do Animal
           </DialogTitle>
         </DialogHeader>
 
-        <div className="grid grid-cols-2 gap-y-4 gap-x-6 py-3 text-sm">
-          <div>
-            <span className="block text-xs font-medium text-slate-500 uppercase">
-              Brinco
-            </span>
-            <span className="font-semibold text-slate-900 text-base">
-              {animal.brinco}
-            </span>
-          </div>
+        {/* Corpo do Modal */}
+        <div className="px-6 py-4 space-y-3.5 text-base text-slate-800">
+          
 
-          <div>
-            <span className="block text-xs font-medium text-slate-500 uppercase">
-              Nome
-            </span>
-            <span className="font-medium text-slate-800 text-base">
-              {animal.nome || 'Não informado'}
-            </span>
-          </div>
+          <p>
+            <strong className="font-bold text-slate-950">Código:</strong>{' '}
+            {animal.codigo}
+          </p>
 
-          <div>
-            <span className="block text-xs font-medium text-slate-500 uppercase">
-              Categoria
-            </span>
-            <span className="font-medium text-slate-800">
-              {animal.categoria}
-            </span>
-          </div>
+          <p>
+            <strong className="font-bold text-slate-950">Identificação:</strong>{' '}
+            {animal.brinco}
+          </p>
 
-          <div>
-            <span className="block text-xs font-medium text-slate-500 uppercase">
-              Status
-            </span>
-            <div className="mt-1">{getStatusBadge(animal.status)}</div>
-          </div>
+          <p>
+            <strong className="font-bold text-slate-950">
+              Data de nascimento:
+            </strong>{' '}
+            {formatarData(animal.dataNascimento)}
+          </p>
 
-          <div>
-            <span className="block text-xs font-medium text-slate-500 uppercase">
-              Data de Nascimento
-            </span>
-            <span className="font-medium text-slate-800">
-              {formatarData(animal.dataNascimento)}
-            </span>
-          </div>
+          <p>
+            <strong className="font-bold text-slate-950">Idade:</strong>{' '}
+            {calcularIdade(animal.dataNascimento)}
+          </p>
 
-          <div>
-            <span className="block text-xs font-medium text-slate-500 uppercase">
-              Peso Atual
-            </span>
-            <span className="font-medium text-slate-800">{animal.peso} kg</span>
-          </div>
+          <p>
+            <strong className="font-bold text-slate-950">Peso atual:</strong>{' '}
+            {animal.peso} kg
+          </p>
 
-          <div className="col-span-2">
-            <span className="block text-xs font-medium text-slate-500 uppercase">
-              Propriedade Vinculada
-            </span>
-            <span className="font-medium text-slate-800">
-              {animal.propriedade}
-            </span>
-          </div>
+          <p>
+            <strong className="font-bold text-slate-950">Categoria:</strong>{' '}
+            {animal.categoria}
+          </p>
+
+          <p>
+            <strong className="font-bold text-slate-950">
+              Data do cadastro:
+            </strong>{' '}
+            {formatarData(animal.dataCadastro)}
+          </p>
         </div>
-
-        <DialogFooter className="border-t pt-3">
-          <Button
-            type="button"
-            onClick={onFechar}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white"
-          >
-            Fechar
-          </Button>
-        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

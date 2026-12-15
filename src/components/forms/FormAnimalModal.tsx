@@ -22,7 +22,10 @@ import { Animal, CategoriaAnimal, StatusAnimal } from '@/types/animal';
 interface FormAnimalModalProps {
   aberto: boolean;
   onFechar: () => void;
-  onSalvar: (dados: Omit<Animal, 'id' | 'codigo'>, idEdicao?: string) => void;
+  onSalvar: (
+    dados: Omit<Animal, 'id' | 'codigo' | 'dataCadastro'>,
+    idEdicao?: string
+  ) => void;
   animalParaEditar?: Animal | null;
 }
 
@@ -35,9 +38,9 @@ export function FormAnimalModal({
   const [brinco, setBrinco] = useState('');
   const [nome, setNome] = useState('');
   const [dataNascimento, setDataNascimento] = useState('');
-  const [categoria, setCategoria] = useState<CategoriaAnimal>('Vaca em Lactação');
+  const [categoria, setCategoria] = useState<CategoriaAnimal>('Vaca');
   const [peso, setPeso] = useState('');
-  const [status, setStatus] = useState<StatusAnimal>('Saudável');
+  const [status, setStatus] = useState<StatusAnimal>('Ativo');
   const [propriedade, setPropriedade] = useState('Fazenda Santa Luzia');
 
   // Preenche os campos se for edição ou limpa se for novo cadastro
@@ -54,9 +57,9 @@ export function FormAnimalModal({
       setBrinco('');
       setNome('');
       setDataNascimento('');
-      setCategoria('Vaca em Lactação');
+      setCategoria('Vaca');
       setPeso('');
-      setStatus('Saudável');
+      setStatus('Ativo');
       setPropriedade('Fazenda Santa Luzia');
     }
   }, [animalParaEditar, aberto]);
@@ -82,14 +85,14 @@ export function FormAnimalModal({
 
   return (
     <Dialog open={aberto} onOpenChange={(open) => !open && onFechar()}>
-      <DialogContent className="sm:max-w-[500px]">
-        <DialogHeader>
-          <DialogTitle className="text-xl font-bold text-slate-800">
+      <DialogContent className="sm:max-w-[500px] p-0 overflow-hidden gap-0">
+        <DialogHeader className="bg-slate-50 px-6 py-4 border-b border-slate-200">
+          <DialogTitle className="text-center text-lg font-semibold text-slate-800">
             {animalParaEditar ? 'Editar Animal' : 'Cadastrar Novo Animal'}
           </DialogTitle>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4 py-2">
+        <form onSubmit={handleSubmit} className="space-y-4 px-6 py-5">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label className="text-sm font-medium text-slate-700">
@@ -157,10 +160,11 @@ export function FormAnimalModal({
                   <SelectValue placeholder="Selecione" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="Vaca em Lactação">Vaca em Lactação</SelectItem>
-                  <SelectItem value="Vaca Seca">Vaca Seca</SelectItem>
-                  <SelectItem value="Novilha">Novilha</SelectItem>
+                  <SelectItem value="Bezerro">Bezerro</SelectItem>
                   <SelectItem value="Bezerra">Bezerra</SelectItem>
+                  <SelectItem value="Garrote">Garrote</SelectItem>
+                  <SelectItem value="Novilha">Novilha</SelectItem>
+                  <SelectItem value="Vaca">Vaca</SelectItem>
                   <SelectItem value="Touro">Touro</SelectItem>
                 </SelectContent>
               </Select>
@@ -178,10 +182,12 @@ export function FormAnimalModal({
                   <SelectValue placeholder="Selecione" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="Saudável">Saudável</SelectItem>
-                  <SelectItem value="Prenhe">Prenhe</SelectItem>
-                  <SelectItem value="Em Tratamento">Em Tratamento</SelectItem>
+                  <SelectItem value="Ativo">Ativo</SelectItem>
+                  <SelectItem value="Lactação">Lactação</SelectItem>
+                  <SelectItem value="Lactente">Lactente</SelectItem>
+                  <SelectItem value="Desmama">Desmama</SelectItem>
                   <SelectItem value="Seca">Seca</SelectItem>
+                  <SelectItem value="Inativo">Inativo</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -205,7 +211,7 @@ export function FormAnimalModal({
             </Select>
           </div>
 
-          <DialogFooter className="pt-4">
+          <DialogFooter className="pt-4 -mx-6 -mb-5 px-6 py-4 bg-slate-50 border-t border-slate-200">
             <Button type="button" variant="outline" onClick={onFechar}>
               Cancelar
             </Button>

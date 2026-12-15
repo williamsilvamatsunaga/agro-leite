@@ -58,10 +58,12 @@ export default function AnimaisPage() {
   // Cores visuais para a badge de status
   const getStatusBadge = (status: StatusAnimal) => {
     const estilos: Record<StatusAnimal, string> = {
-      Saudável: 'bg-emerald-100 text-emerald-800',
-      Prenhe: 'bg-blue-100 text-blue-800',
-      'Em Tratamento': 'bg-amber-100 text-amber-800',
-      Seca: 'bg-slate-200 text-slate-700',
+      Lactação: 'bg-emerald-100 text-emerald-800', 
+      Lactente: 'bg-sky-100 text-sky-800',       
+      Desmama: 'bg-amber-100 text-amber-800',     
+      Seca: 'bg-purple-100 text-purple-800',      
+      Ativo: 'bg-teal-100 text-teal-800',        
+      Inativo: 'bg-rose-100 text-rose-800',       
     };
 
     return (
@@ -87,7 +89,7 @@ export default function AnimaisPage() {
 
   // Salva novo animal ou atualiza existente na lista
   const handleSalvarAnimal = (
-    dados: Omit<Animal, 'id' | 'codigo'>,
+    dados: Omit<Animal, 'id' | 'codigo' | 'dataCadastro'>,
     idEdicao?: string
   ) => {
     if (idEdicao) {
@@ -96,10 +98,16 @@ export default function AnimaisPage() {
       );
     } else {
       const proximoNumero = animais.length + 1;
+      const hoje = new Date();
+      const dataAtualISO = `${hoje.getFullYear()}-${String(
+        hoje.getMonth() + 1
+      ).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`;
+
       const novoAnimal: Animal = {
         ...dados,
         id: String(Date.now()),
         codigo: String(proximoNumero).padStart(3, '0'),
+        dataCadastro: dataAtualISO,
       };
       setAnimais((prev) => [...prev, novoAnimal]);
     }

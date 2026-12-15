@@ -1,15 +1,18 @@
 export type CategoriaAnimal =
-  | 'Vaca em Lactação'
-  | 'Vaca Seca'
-  | 'Novilha'
+  | 'Bezerro'
   | 'Bezerra'
+  | 'Garrote'
+  | 'Novilha'
+  | 'Vaca'
   | 'Touro';
 
 export type StatusAnimal =
-  | 'Saudável'
-  | 'Prenhe'
-  | 'Em Tratamento'
-  | 'Seca';
+  | 'Lactação'
+  | 'Lactente'
+  | 'Desmama'
+  | 'Seca'
+  | 'Ativo'
+  | 'Inativo';
 
 export interface Animal {
   id: string;
@@ -21,4 +24,5 @@ export interface Animal {
   peso: number;            
   status: StatusAnimal;   
   propriedade: string;      
+  dataCadastro: string;
 }
