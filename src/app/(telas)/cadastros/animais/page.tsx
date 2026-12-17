@@ -122,43 +122,50 @@ export default function AnimaisPage() {
 
   return (
     <div className="space-y-6">
-       {/* Cabeçalho da Página + Botão + ANIMAL */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-800">Animais</h1>
-          <p className="text-sm text-slate-500">
-            Gerenciamento e consulta do rebanho cadastrado
-          </p>
+       {/* Cabeçalho da Página */}
+      <div className="-mx-6 -mt-6 bg-white py-3 px-6 shadow-sm text-center">
+        <h1 className="text-2xl font-bold text-slate-800">Animais</h1>
+      </div>
+      
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          width: '100%',
+          gap: '16px'
+        }}
+      >
+        {/* Barra de Pesquisa e botão de adiconar*/}
+        <div className="flex-1 min-w-0 max-w-md">
+          <div className="relative w-full">
+            <Search
+              size={18}
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+            />
+
+            <Input
+              type="text"
+              placeholder="Buscar por código, brinco, nome ou categoria..."
+              value={busca}
+              onChange={(e) => {
+                setBusca(e.target.value);
+                setPaginaAtual(1);
+              }}
+              className="w-full pl-10 bg-white dark:bg-white"
+            />
+          </div>
         </div>
 
         <Button
           onClick={handleNovoAnimal}
-          className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold gap-2"
+          className="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold gap-2"
         >
           <Plus size={18} />
           ANIMAL
         </Button>
       </div>
 
-      {/* Barra de Pesquisa */}
-      <div className="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
-        <div className="relative max-w-md">
-          <Search
-            size={18}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-          />
-          <Input
-            type="text"
-            placeholder="Buscar por código, brinco, nome ou categoria..."
-            value={busca}
-            onChange={(e) => {
-              setBusca(e.target.value);
-              setPaginaAtual(1); // Volta para a página 1 ao filtrar
-            }}
-            className="pl-10"
-          />
-        </div>
-      </div>
 
         {/*Tabela de Listagem*/}
       <div className="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
