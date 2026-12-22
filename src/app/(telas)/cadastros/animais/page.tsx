@@ -178,7 +178,9 @@ export default function AnimaisPage() {
               <TableHead className="font-semibold text-slate-700">Data Nasc.</TableHead>
               <TableHead className="font-semibold text-slate-700">Categoria</TableHead>
               <TableHead className="font-semibold text-slate-700">Status</TableHead>
-              <TableHead className="text-right font-semibold text-slate-700">Ações</TableHead>
+              <TableHead className="text-right font-semibold text-slate-700 pr-4 w-[120px]">
+                Ações
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -204,7 +206,6 @@ export default function AnimaisPage() {
                     {formatarData(animal.dataNascimento)}
                   </TableCell>
                   <TableCell className="text-slate-600">{animal.categoria}</TableCell>
-                  <TableCell>{getStatusBadge(animal.status)}</TableCell>
                   <TableCell>{getStatusBadge(animal.status)}</TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">

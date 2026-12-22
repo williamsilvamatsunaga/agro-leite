@@ -86,8 +86,8 @@ export function FormAnimalModal({
   return (
     <Dialog open={aberto} onOpenChange={(open) => !open && onFechar()}>
       <DialogContent className="sm:max-w-[500px] p-0 overflow-hidden gap-0">
-        <DialogHeader className="bg-slate-50 px-6 py-4 border-b border-slate-200">
-          <DialogTitle className="text-center text-lg font-semibold text-slate-800">
+        <DialogHeader className="bg-emerald-200 px-6 py-4 border-b border-emerald-300">
+          <DialogTitle className="text-center text-lg font-semibold text-black">
             {animalParaEditar ? 'Editar Animal' : 'Cadastrar Novo Animal'}
           </DialogTitle>
         </DialogHeader>

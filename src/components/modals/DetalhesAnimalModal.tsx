@@ -59,8 +59,8 @@ export function DetalhesAnimalModal({
     <Dialog open={aberto} onOpenChange={(open) => !open && onFechar()}>
       <DialogContent className="sm:max-w-[440px] p-0 overflow-hidden">
         {/* Cabeçalho */}
-        <DialogHeader className="bg-slate-50 px-6 py-4 border-b border-slate-200">
-          <DialogTitle className="text-center text-lg font-semibold text-slate-800">
+        <DialogHeader className="bg-emerald-200 px-6 py-4 border-b border-emerald-300">
+          <DialogTitle className="text-center text-lg font-semibold text-black">
             Informações do Animal
           </DialogTitle>
         </DialogHeader>
